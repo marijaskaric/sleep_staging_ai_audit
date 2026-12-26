@@ -130,7 +130,7 @@ N1 is the weakest stage (F1 = 0.281). Wake is 0.735, N2 0.769, N3 0.665 and REM 
 | Weibull | pb(age) | -0.00191 | Wald t | 0.00019 | \*\*\* |
 | Weibull | sex (sex2) | -0.0145 | Wald t | 0.459 | ns |
 
-Age has a significantly negative effect on accuracy, sex has no significant effect; this is consistent with the findings of Vallat & Walker (2021), Bechny et al. (2025) and Rossi et al. (2026).
+Age has a significantly negative effect on accuracy, sex has no significant effect. The absence of a sex effect is consistent with Vallat & Walker (2021) and Bechny et al. (2025) for YASA. Dei Rossi et al. (2026), who studied other models, also found an effect of age, but slightly lower performance in men.
 
 The Weibull model has a lower AIC (-179.53 vs -174.18 for Beta), indicating a somewhat better statistical fit. The Weibull, however, is not bounded to the interval (0,1) by construction as the Beta is; a check shows that the mean predicted probability of accuracy exceeding 1 is 0.0000. The Beta remains the more principled choice for reporting. The effect of age is practically linear (edf = 2.00).
 
@@ -161,7 +161,7 @@ The three recordings with the lowest accuracy (37-44%) were examined through per
 
 ## 5. Limitations and Known Gaps
 
-- **Race/ethnicity:** not available in the Sleep-EDF dataset. This remains an open gap that the authors of Rossi et al. (2026) also explicitly acknowledged; addressing it would require an external dataset with documented racial/ethnic labels, which is beyond the scope of this exercise.
+- **Race/ethnicity:** not available in the Sleep-EDF dataset. This remains an open gap: the bias analyses of Bechny et al. (2025) and Dei Rossi et al. (2026) covered age, gender, AHI and PLMI, but not race or ethnicity. Addressing it would require an external dataset with documented racial/ethnic labels, which is beyond the scope of this exercise.
 - **AHI/PLMI:** not available in this dataset, so clinical bias could not be examined.
 - **Channels:** a single EEG channel (Fpz-Cz) was used instead of a central derivation (e.g. C4-M1) for which YASA was developed. The effect on the results has not been assessed.
 - **Scoring rules:** the reference hypnograms were scored according to Rechtschaffen and Kales (1968), not AASM rules. Differences in the definition of some stages (e.g. N1, N3) may affect accuracy; this effect has not been assessed.
@@ -235,6 +235,8 @@ Bechny, M., Fiorillo, L., van der Meer, J., Schmidt, M., Bassetti, C., Tzovara, 
 
 Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement, 20*(1), 37-46.
 
+Dei Rossi, A., Metaldi, M., Bechny, M., Filchenko, I., van der Meer, J., Schmidt, M. H., Bassetti, C. L. A., Tzovara, A., Faraci, F. D., & Fiorillo, L. (2026). SLEEPYLAND: Trust begins with fair evaluation of automatic sleep staging models. *npj Digital Medicine, 9*, Article 55. https://doi.org/10.1038/s41746-025-02237-2
+
 Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1-26.
 
 European Parliament & Council of the European Union. (2017). *Regulation (EU) 2017/745 on medical devices (MDR)*. https://eur-lex.europa.eu/eli/reg/2017/745/oj
@@ -254,8 +256,6 @@ Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (
 Kemp, B., Zwinderman, A. H., Tuk, B., Kamphuisen, H. A. C., & Oberye, J. J. L. (2000). Analysis of a sleep-dependent neuronal feedback loop: The slow-wave microcontinuity of the EEG. *IEEE Transactions on Biomedical Engineering, 47*(9), 1185-1194. (Sleep-EDF Expanded dataset: https://physionet.org/content/sleep-edfx/1.0.0/)
 
 Rigby, R. A., & Stasinopoulos, D. M. (2005). Generalized additive models for location, scale and shape. *Journal of the Royal Statistical Society: Series C (Applied Statistics), 54*(3), 507-554.
-
-Rossi, A. D., Metaldi, M., Bechny, M., Filchenko, I., van der Meer, J., Schmidt, M. H., Bassetti, C. L. A., Tzovara, A., Faraci, F. D., & Fiorillo, L. (2026). SLEEPYLAND: Trust begins with fair evaluation of automatic sleep staging models. *npj Digital Medicine, 9*, Article 55. https://doi.org/10.1038/s41746-025-02237-2
 
 Vallat, R., & Walker, M. P. (2021). An open-source, high-performance tool for automated sleep staging. *eLife, 10*, Article e70092. https://doi.org/10.7554/eLife.70092
 
