@@ -8,9 +8,8 @@ What this script does:
 1) Loads the computed metrics (accuracy, kappa, macro-F1 - numbers only,
    never raw PSG data; see the privacy note below).
 2) Builds a prompt from AGGREGATE statistics of those numbers.
-3) Sends it to the Anthropic API and asks for a short findings section
-   (in Serbian).
-4) Saves the answer as pilot_izvestaj.md.
+3) Sends it to the Anthropic API and asks for a short findings section.
+4) Saves the answer as pilot_report.md.
 
 ------------------------------------------------------------------------
 SETUP
@@ -62,12 +61,12 @@ summary_stats = df[["accuracy", "kappa", "macro_f1"]].describe()
 low_threshold = df["accuracy"].mean() - 2 * df["accuracy"].std()
 n_low = int((df["accuracy"] < low_threshold).sum())
 metrics_text = f"""
-Broj obrađenih snimaka: {len(df)}
+Number of recordings analysed: {len(df)}
 
-Sažetak metrika preko svih snimaka:
+Summary of the metrics across all recordings:
 {summary_stats.to_string()}
 
-Broj snimaka sa accuracy ispod (prosek - 2 SD = {low_threshold:.3f}): {n_low}
+Number of recordings with accuracy below (mean - 2 SD = {low_threshold:.3f}): {n_low}
 """
 
 print("=== THIS IS WHAT WILL BE SENT TO THE API (check before sending) ===")
@@ -80,27 +79,26 @@ client = anthropic.Anthropic(
     api_key=os.environ["ANTHROPIC_API_KEY"]  # read from the environment variable
 )
 
-# The prompt is in Serbian because the report itself is written in Serbian.
-prompt = f"""Ti si asistent koji pomaže u pisanju tehničkog izveštaja o
-validaciji algoritma za automatsko stažiranje sna (YASA), testiranog na
-Sleep-EDF Expanded (Sleep Cassette) skupu podataka.
+prompt = f"""You are an assistant helping to write a technical report on the
+validation of an automatic sleep staging algorithm (YASA), tested on the
+Sleep-EDF Expanded (Sleep Cassette) dataset.
 
-Evo izračunatih metrika:
+Here are the computed metrics:
 {metrics_text}
 
-Napiši kratak nalaz (najviše 300 reči) koji:
-1. Sumira ukupnu performansu (accuracy, kappa, macro-F1) u odnosu na
-   poznate referentne vrednosti iz literature (YASA eLife rad 2021:
-   medijalna tačnost ~87.5% na NSRR podacima, ~86.6% na zdravim
-   odraslima iz Dreem Open Dataset).
-2. Napomene ako postoje snimci sa izrazito lošijim rezultatom od
-   proseka (dat je samo njihov broj), i da to treba dalje istražiti
-   (ne spekuliši o uzroku bez podataka).
-3. Zaključi jednom rečenicom da li je pilot spreman za sledeći korak
-   analize.
+Write a short findings section (at most 300 words) that:
+1. Summarises overall performance (accuracy, kappa, macro-F1) relative to
+   the known reference values from the literature (YASA eLife paper 2021:
+   median accuracy ~87.5% on NSRR data, ~86.6% on healthy adults from the
+   Dreem Open Dataset).
+2. Notes whether there are recordings with results far below the average
+   (only their number is given), and that this needs further investigation
+   (do not speculate about the cause without data).
+3. Concludes in one sentence whether the pilot is ready for the next step
+   of the analysis.
 
-Piši na srpskom jeziku, faktički i suzdržano - ovo je nacrt za tehnički
-izveštaj, ne marketinški tekst."""
+Write in English, factually and with restraint - this is a draft for a
+technical report, not marketing text."""
 
 response = client.messages.create(
     model="claude-sonnet-4-6",
@@ -112,10 +110,10 @@ report_text = response.content[0].text
 
 # ---- 4. Save the report -------------------------------------------------
 
-with open("pilot_izvestaj.md", "w", encoding="utf-8") as f:
-    f.write("# Nalaz - YASA pilot na Sleep-EDF Expanded\n\n")
+with open("pilot_report.md", "w", encoding="utf-8") as f:
+    f.write("# Findings - YASA pilot on Sleep-EDF Expanded\n\n")
     f.write(report_text)
 
-print("\nReport saved to pilot_izvestaj.md")
+print("\nReport saved to pilot_report.md")
 print("\n--- Report content ---\n")
 print(report_text)

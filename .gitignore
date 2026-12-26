@@ -14,3 +14,17 @@ __pycache__/
 
 # Practice scripts (not part of the reported analysis)
 *_practice.py
+
+# Download helpers and exploration (not part of the analysis)
+dw.py
+check_batch.py
+csv_filter_count.py
+
+# Generated plot
+accuracy_distribution_comparison.png
+
+# Patient data and results (safeguard: they belong outside this folder)
+*.csv
+*.edf
+*.tsv
+*.annot
